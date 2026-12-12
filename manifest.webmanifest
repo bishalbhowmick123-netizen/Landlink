@@ -1,0 +1,11 @@
+{
+  "name": "LandLink — Real Estate CRM",
+  "short_name": "LandLink",
+  "description": "Local buyer and seller database with an interactive India map.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f3",
+  "theme_color": "#101a17",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

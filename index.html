@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a17"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>LandLink — Real Estate CRM</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">L</span><span>LANDLINK<small>REAL ESTATE CRM · V2</small></span></a><div class="top-actions"><span class="local-tag"><i></i> iPad local database</span><button id="installBtn" class="icon-btn" hidden>＋ Install</button></div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">YOUR PROPERTY NETWORK</p><h1>Every connection.<br><em>On the map.</em></h1><p class="sub">Manage land listings, clients and matching opportunities in one place.</p></div><div class="hero-stats"><div><span id="buyerCount">0</span><small>BUYERS</small></div><div><span id="sellerCount">0</span><small>SELLERS</small></div><div><span id="propertyCount">0</span><small>PROPERTIES</small></div></div></section>
+<section class="v2-actions"><button id="matchBtn" class="primary">✦ Find buyer–seller matches</button><button id="backupBtn" class="secondary">↓ Back up database</button><button id="restoreBtn" class="secondary">↑ Restore backup</button><input id="restoreFile" type="file" accept=".json,application/json" hidden></section>
+<div class="backup-note"><b>Protect your records:</b> Save a backup file in the iPad Files app regularly. Safari can erase website storage; this backup is kept separately.</div>
+<section class="toolbar"><div class="tabs"><button class="tab active" data-filter="all">All contacts</button><button class="tab" data-filter="buyer"><b class="green-dot"></b> Buyers</button><button class="tab" data-filter="seller"><b class="red-dot"></b> Sellers</button></div><button id="addBtn" class="primary">＋ Add contact</button></section>
+<section class="map-card"><div class="section-heading"><div><p class="eyebrow">LIVE OVERVIEW</p><h2>India map</h2></div><div class="map-legend"><span><i class="green-dot"></i> Buyers</span><span><i class="red-dot"></i> Sellers</span></div></div><div id="map"></div><div class="map-foot"><span>Tap any dot to open a contact profile.</span><button id="resetMap" class="text-btn">Reset map view ↗</button></div></section>
+<section class="records-section"><div class="section-heading list-heading"><div><p class="eyebrow">YOUR DATABASE</p><h2>Contacts <span id="recordCount" class="count-pill">0</span></h2></div><input id="search" class="search" type="search" placeholder="Search name or phone…"></div><div id="contactList" class="contact-list"><div class="empty">No contacts yet. Add your first buyer or seller.</div></div></section>
+<footer>LANDLINK V2 <span>•</span> Stored locally on this iPad/browser.</footer></main>
+
+<dialog id="contactDialog"><form id="contactForm"><div class="dialog-head"><div><p class="eyebrow">CONTACT & PROPERTY DETAILS</p><h2 id="formTitle">Add contact</h2></div><button type="button" class="close" id="closeDialog">×</button></div><input type="hidden" id="contactId">
+<div class="type-switch"><label><input type="radio" name="type" value="buyer" checked><span><i class="green-dot"></i> Buyer</span></label><label><input type="radio" name="type" value="seller"><span><i class="red-dot"></i> Seller</span></label></div>
+<div class="form-grid">
+<label class="field full">Full name *<input id="name" required maxlength="100" placeholder="Client name"></label>
+<label class="field">Phone number *<input id="phone" required type="tel" maxlength="25" placeholder="+91…"></label>
+<label class="field"><span id="priceLabel">Maximum budget (₹)</span><input id="price" inputmode="decimal" placeholder="e.g. 2500000"></label>
+<label class="field full">Preferred area / property location<input id="area" maxlength="160" placeholder="Village, locality, district, state"></label>
+<label class="field">Latitude *<input id="lat" required type="number" step="any" min="-90" max="90" placeholder="26.1445"></label>
+<label class="field">Longitude *<input id="lng" required type="number" step="any" min="-180" max="180" placeholder="91.7362"></label>
+<div class="field full geo-row"><button type="button" id="locateBtn" class="secondary">◎ Use my current location</button><span>Or tap the map while this form is open.</span></div>
+<div class="field full property-fields"><p class="eyebrow">PROPERTY / REQUIREMENT</p></div>
+<label class="field">Property type<select id="propertyType"><option value="">Any / not specified</option><option>Agricultural land</option><option>Residential plot</option><option>Commercial land</option><option>Industrial land</option><option>Mixed-use land</option><option>Other</option></select></label>
+<label class="field">Land area<input id="landArea" type="number" min="0" step="any" placeholder="e.g. 2.5"></label>
+<label class="field">Area unit<select id="landUnit"><option value="">Not specified</option><option>Bigha</option><option>Katha</option><option>Lecha</option><option>Acre</option><option>Hectare</option><option>Sq. ft.</option><option>Sq. m.</option></select></label>
+<label class="field">District<input id="district" maxlength="100" placeholder="e.g. Kamrup"></label>
+<label class="field full">Additional details<textarea id="details" rows="3" maxlength="1500" placeholder="Land size, road access, preferred features, documents, ownership details…"></textarea></label>
+<label class="field full" id="photoField">Property photographs <input id="photos" type="file" accept="image/*" multiple><small>Photos are resized and stored with this record on this device. Normally most useful for sellers.</small></label><div id="photoPreview" class="photo-preview full"></div>
+</div><div class="dialog-actions"><button type="button" id="cancelBtn" class="secondary">Cancel</button><button class="primary" type="submit">Save contact</button></div><p class="form-note">* Required. For buyers, enter the desired land size and maximum budget. For sellers, enter the property's area and asking price.</p></form></dialog>
+
+<dialog id="profileDialog"><div class="profile-content"><div class="dialog-head"><div><p class="eyebrow" id="profileType">BUYER PROFILE</p><h2 id="profileName">Contact</h2></div><button class="close" id="closeProfile">×</button></div><div id="profileBody"></div><div class="dialog-actions"><button id="deleteBtn" class="danger">Delete</button><button id="editBtn" class="secondary">Edit details</button><button id="doneBtn" class="primary">Done</button></div></div></dialog>
+<dialog id="matchDialog"><div class="profile-content"><div class="dialog-head"><div><p class="eyebrow">OPPORTUNITY FINDER</p><h2>Buyer–seller matches</h2></div><button class="close" id="closeMatches">×</button></div><p class="match-intro">Potential matches are ranked using location, budget, land area and property type. Review details with both parties before treating a match as confirmed.</p><div id="matchResults"></div><div class="dialog-actions"><button class="primary" id="doneMatches">Close</button></div></div></dialog>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js"></script></body></html>
